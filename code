@@ -1,0 +1,53 @@
+patients=[]
+while True:
+    print("1.Add patient")
+    print("2.View patient")
+    print("3.Update patient")
+    print("4.Delete patient")
+    print("5.Exit")
+    choice=int(input("Enter the choice:"))
+    def add():
+        patient={
+            "id":int(input("Patient id:")),
+            "name":input("Name:"),
+            "age":int(input("Age:")),
+            "disease":input("Disease:"),
+            "contact number":int(input("Contact number:"))
+            
+        }
+        patients.append(patient)
+        print("Patient added successfully!")
+    def view():
+        for x in patients:
+            print(x)
+    def update():
+        pid=int(input("Enter patient id to be updated:"))
+        for x in patients:
+            if pid==x["id"]:
+                x["name"]=input("New name:")
+                x["age"]=int(input("New age:"))
+                x["disease"]=input("Disease:")
+                x["contact number"]=int(input("Contact number:"))
+                print("Patient updated successfully!")
+            if pid!=x['id']:
+                print("Invalid id")
+    def delete():
+        pid=int(input("Enter patient id to be deleted:"))
+        for x in patients:
+            if pid==x["id"]:
+                patients.remove(x)
+                print("Patient deleted successfully!")
+            if pid!=x["id"]:
+                print("Invalid id")
+    if choice==1:
+        add()
+    elif choice==2:
+        view()
+    elif choice==3:
+        update()
+    elif choice==4:
+        delete()
+    elif choice==5:
+        break
+    else:
+        print("Invalid choice")
